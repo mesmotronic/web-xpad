@@ -75,9 +75,11 @@ export class XpadState extends EventDispatcher {
   }
 
   public reset(): void {
-    this.leftStick = new XpadStick();
-    this.rightStick = new XpadStick();
-    this.dpad = new XpadStick();
+    // Keep the listeners and indices without dispatching events via set().
+    this.sticks.forEach((stick) => {
+      stick.x = 0;
+      stick.y = 0;
+    });
     this.buttons.fill(0);
   }
 
